@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klebher</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3354;
+      --accent: #6c63ff;
+      --accent2: #a78bfa;
+      --text: #e2e8f0;
+      --text-muted: #8892a4;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* SIDEBAR */
+    aside {
+      width: 220px;
+      min-width: 220px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 0;
+    }
+
+    .logo {
+      padding: 0 20px 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .logo h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    nav button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 20px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    nav button:hover {
+      color: var(--text);
+      background: var(--surface2);
+    }
+
+    nav button.active {
+      color: var(--accent2);
+      background: rgba(108, 99, 255, 0.1);
+      border-left-color: var(--accent);
+    }
+
+    nav button .icon { font-size: 16px; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 16px 20px 0;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+    }
+
+    header h2 { font-size: 18px; font-weight: 600; }
+    header p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+    }
+
+    .stat {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stat strong { color: var(--accent2); }
+
+    /* CONTENT */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 32px;
+    }
+
+    /* EMPTY STATE */
+    .empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 60%;
+      color: var(--text-muted);
+      gap: 12px;
+    }
+
+    .empty .big-icon { font-size: 48px; opacity: 0.3; }
+    .empty h3 { font-size: 16px; color: var(--text-muted); font-weight: 500; }
+    .empty p { font-size: 13px; opacity: 0.7; }
+
+    /* TABLE */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead th {
+      background: var(--surface2);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.1s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(108, 99, 255, 0.05); }
+
+    tbody td {
+      padding: 11px 16px;
+      color: var(--text);
+      vertical-align: top;
+      max-width: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .badge-green { background: rgba(52,211,153,.15); color: var(--success); }
+    .badge-yellow { background: rgba(251,191,36,.15); color: var(--warning); }
+    .badge-purple { background: rgba(167,139,250,.15); color: var(--accent2); }
+    .badge-gray { background: rgba(136,146,164,.12); color: var(--text-muted); }
+
+    /* LOADING */
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+      color: var(--text-muted);
+      font-size: 14px;
+      gap: 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<aside>
+  <div class="logo">
+    <h1>KLEBHER</h1>
+    <p>Sistema de gestión de equipo</p>
+  </div>
+  <nav id="nav">
+    <button class="active" data-table="conocimiento_base" data-label="Conocimiento Base" data-desc="Notas, aprendizajes y referencias">
+      <span class="icon">🧠</span> Conocimiento Base
+    </button>
+    <button data-table="reuniones" data-label="Reuniones" data-desc="Diario de reuniones y acuerdos">
+      <span class="icon">📅</span> Reuniones
+    </button>
+    <button data-table="contactos" data-label="Contactos" data-desc="Personas e interacciones">
+      <span class="icon">👤</span> Contactos
+    </button>
+    <button data-table="proyectos" data-label="Proyectos en Curso" data-desc="Estado y seguimiento de proyectos">
+      <span class="icon">🗂</span> Proyectos
+    </button>
+    <button data-table="archivos" data-label="Archivos" data-desc="Archivos organizados por Wall-e">
+      <span class="icon">📁</span> Archivos
+    </button>
+  </nav>
+  <div class="sidebar-footer" id="db-status">Cargando base de datos…</div>
+</aside>
+
+<main>
+  <header>
+    <div>
+      <h2 id="section-title">Conocimiento Base</h2>
+      <p id="section-desc">Notas, aprendizajes y referencias</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+  <div class="content" id="content">
+    <div class="loading"><div class="spinner"></div> Cargando…</div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
+<script>
+  let db = null;
+  let currentTable = 'conocimiento_base';
+
+  const LABELS = {
+    conocimiento_base: { icon: '🧠', label: 'Conocimiento Base', desc: 'Notas, aprendizajes y referencias' },
+    reuniones:         { icon: '📅', label: 'Reuniones', desc: 'Diario de reuniones y acuerdos' },
+    contactos:         { icon: '👤', label: 'Contactos', desc: 'Personas e interacciones' },
+    proyectos:         { icon: '🗂', label: 'Proyectos en Curso', desc: 'Estado y seguimiento de proyectos' },
+    archivos:          { icon: '📁', label: 'Archivos', desc: 'Archivos organizados por Wall-e' },
+  };
+
+  const HIDDEN_COLS = ['id', 'contacto_id', 'proyecto_id'];
+
+  const STATUS_COLORS = {
+    activo: 'badge-green', completado: 'badge-purple',
+    pausado: 'badge-yellow', archivado: 'badge-gray',
+    en_proceso: 'badge-yellow', pendiente: 'badge-gray',
+  };
+
+  async function loadDB() {
+    const SQL = await initSqlJs({
+      locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/${f}`
+    });
+
+    try {
+      const res = await fetch('base_de_datos.db');
+      const buf = await res.arrayBuffer();
+      db = new SQL.Database(new Uint8Array(buf));
+      document.getElementById('db-status').textContent = 'Base de datos activa';
+      loadStats();
+      renderTable(currentTable);
+    } catch (e) {
+      document.getElementById('db-status').textContent = 'Error al cargar BD';
+      document.getElementById('content').innerHTML =
+        `<div class="empty"><div class="big-icon">⚠️</div><h3>No se pudo cargar la base de datos</h3><p>Asegúrate de abrir esta página desde un servidor local.</p></div>`;
+    }
+  }
+
+  function query(sql) {
+    if (!db) return [];
+    try {
+      const res = db.exec(sql);
+      if (!res.length) return [];
+      return res[0].values.map(row => {
+        const obj = {};
+        res[0].columns.forEach((c, i) => obj[c] = row[i]);
+        return obj;
+      });
+    } catch { return []; }
+  }
+
+  function count(table) {
+    const r = db.exec(`SELECT COUNT(*) FROM ${table}`);
+    return r.length ? r[0].values[0][0] : 0;
+  }
+
+  function loadStats() {
+    const tables = ['conocimiento_base','reuniones','contactos','proyectos','archivos'];
+    const labels = ['conocimientos','reuniones','contactos','proyectos','archivos'];
+    const html = tables.map((t,i) =>
+      `<div class="stat"><strong>${count(t)}</strong> ${labels[i]}</div>`
+    ).join('');
+    document.getElementById('stats').innerHTML = html;
+  }
+
+  function renderTable(table) {
+    const info = LABELS[table];
+    document.getElementById('section-title').textContent = info.label;
+    document.getElementById('section-desc').textContent = info.desc;
+
+    const rows = query(`SELECT * FROM ${table} ORDER BY rowid DESC`);
+    const content = document.getElementById('content');
+
+    if (!rows.length) {
+      content.innerHTML = `
+        <div class="empty">
+          <div class="big-icon">${info.icon}</div>
+          <h3>Sin registros aún</h3>
+          <p>Los datos aparecerán aquí cuando el equipo comience a registrar información.</p>
+        </div>`;
+      return;
+    }
+
+    const cols = Object.keys(rows[0]).filter(c => !HIDDEN_COLS.includes(c));
+
+    const thead = cols.map(c =>
+      `<th>${c.replace(/_/g,' ').replace(/\b\w/g, l => l.toUpperCase())}</th>`
+    ).join('');
+
+    const tbody = rows.map(row => {
+      const cells = cols.map(c => {
+        let val = row[c] ?? '—';
+        const key = String(val).toLowerCase().replace(/ /g, '_');
+        if (c === 'estado' && STATUS_COLORS[key]) {
+          return `<td><span class="badge ${STATUS_COLORS[key]}">${val}</span></td>`;
+        }
+        return `<td title="${val}">${val}</td>`;
+      }).join('');
+      return `<tr>${cells}</tr>`;
+    }).join('');
+
+    content.innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr>${thead}</tr></thead>
+          <tbody>${tbody}</tbody>
+        </table>
+      </div>`;
+  }
+
+  // Navigation
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentTable = btn.dataset.table;
+      if (db) renderTable(currentTable);
+    });
+  });
+
+  loadDB();
+</script>
+</body>
+</html>

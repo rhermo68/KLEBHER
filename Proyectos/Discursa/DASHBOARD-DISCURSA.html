@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Discursa · Klebher</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: #2a2a3a;
+    --accent: #6c63ff;
+    --accent2: #a78bfa;
+    --green: #22c55e;
+    --yellow: #eab308;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --dim: #94a3b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+  }
+
+  .logo-text { font-weight: 600; font-size: 16px; }
+  .logo-sub { color: var(--muted); font-size: 12px; }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .date-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--dim);
+  }
+
+  .phase-badge {
+    background: rgba(108,99,255,0.15);
+    border: 1px solid rgba(108,99,255,0.3);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--accent2);
+    font-weight: 500;
+  }
+
+  /* LAYOUT */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px;
+    display: grid;
+    gap: 24px;
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .card-sm {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  /* KPI ROW */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .kpi-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .kpi-value {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--dim);
+  }
+
+  .kpi-green .kpi-value { color: var(--green); }
+  .kpi-yellow .kpi-value { color: var(--yellow); }
+  .kpi-accent .kpi-value { color: var(--accent2); }
+  .kpi-blue .kpi-value { color: var(--blue); }
+
+  /* TWO COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  /* STATUS BADGE */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .badge-green { background: rgba(34,197,94,0.12); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+  .badge-yellow { background: rgba(234,179,8,0.12); color: var(--yellow); border: 1px solid rgba(234,179,8,0.2); }
+  .badge-red { background: rgba(239,68,68,0.12); color: var(--red); border: 1px solid rgba(239,68,68,0.2); }
+  .badge-accent { background: rgba(108,99,255,0.12); color: var(--accent2); border: 1px solid rgba(108,99,255,0.2); }
+  .badge-blue { background: rgba(59,130,246,0.12); color: var(--blue); border: 1px solid rgba(59,130,246,0.2); }
+  .badge-gray { background: rgba(100,116,139,0.12); color: var(--muted); border: 1px solid rgba(100,116,139,0.2); }
+
+  .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .dot-green { background: var(--green); }
+  .dot-yellow { background: var(--yellow); }
+  .dot-red { background: var(--red); }
+  .dot-accent { background: var(--accent2); }
+
+  /* TEAM GRID */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .agent-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+
+  .agent-card:hover { border-color: var(--accent); }
+
+  .agent-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .agent-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .agent-name { font-weight: 600; font-size: 13px; }
+  .agent-role { font-size: 11px; color: var(--muted); }
+  .agent-desc { font-size: 12px; color: var(--dim); line-height: 1.5; }
+
+  /* DELIVERABLES LIST */
+  .deliverable-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .deliverable-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .deliverable-item .check {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 11px;
+  }
+
+  .check-done { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+  .check-wip { background: rgba(234,179,8,0.15); color: var(--yellow); border: 1px solid rgba(234,179,8,0.3); }
+  .check-todo { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+  .deliverable-info { flex: 1; }
+  .deliverable-title { font-weight: 500; }
+  .deliverable-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .timeline-day {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+  }
+
+  .timeline-left {
+    padding: 12px 16px 12px 0;
+    border-right: 2px solid var(--border);
+    text-align: right;
+    position: relative;
+  }
+
+  .timeline-left::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: 18px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    border: 2px solid var(--bg);
+  }
+
+  .timeline-day.done .timeline-left::after { background: var(--green); }
+  .timeline-day.wip .timeline-left::after { background: var(--yellow); }
+  .timeline-day.upcoming .timeline-left::after { background: var(--muted); }
+
+  .timeline-day-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .timeline-day-num {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--dim);
+  }
+
+  .timeline-day.done .timeline-day-num { color: var(--green); }
+  .timeline-day.wip .timeline-day-num { color: var(--yellow); }
+
+  .timeline-right {
+    padding: 12px 0 12px 20px;
+  }
+
+  .timeline-tasks { display: flex; flex-direction: column; gap: 6px; }
+
+  .timeline-task {
+    padding: 8px 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .timeline-task .owner {
+    font-size: 10px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    white-space: nowrap;
+  }
+
+  /* CONCEPTS */
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+
+  .concept-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .concept-abbr {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent2);
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .concept-name {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .concept-def {
+    font-size: 12px;
+    color: var(--dim);
+    line-height: 1.5;
+  }
+
+  /* PAPERS */
+  .papers-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .paper-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .paper-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .paper-info { flex: 1; }
+  .paper-title { font-size: 13px; font-weight: 500; }
+  .paper-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* PLATFORMS */
+  .platform-table { width: 100%; border-collapse: collapse; }
+  .platform-table th, .platform-table td {
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .platform-table th { color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .platform-table tr:last-child td { border-bottom: none; }
+  .platform-table td:first-child { font-weight: 500; }
+
+  .check-icon { color: var(--green); }
+  .cross-icon { color: var(--muted); }
+  .star-icon { color: var(--yellow); }
+
+  /* PENDING */
+  .pending-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .pending-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(234,179,8,0.05);
+    border: 1px solid rgba(234,179,8,0.15);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .pending-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(234,179,8,0.2);
+    color: var(--yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap { margin-top: 12px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .progress-bar { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; }
+  .progress-green { background: var(--green); }
+  .progress-accent { background: var(--accent); }
+  .progress-yellow { background: var(--yellow); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  footer span { font-size: 11px; color: var(--muted); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* EMOJI AVATARS */
+  .av-klebher { background: rgba(108,99,255,0.15); }
+  .av-hal { background: rgba(239,68,68,0.15); }
+  .av-marvin { background: rgba(234,179,8,0.15); }
+  .av-eva { background: rgba(236,72,153,0.15); }
+  .av-asimov { background: rgba(34,197,94,0.15); }
+  .av-spielberg { background: rgba(249,115,22,0.15); }
+  .av-yarvis { background: rgba(59,130,246,0.15); }
+  .av-lucy { background: rgba(167,139,250,0.15); }
+  .av-samantha { background: rgba(20,184,166,0.15); }
+  .av-walle { background: rgba(100,116,139,0.15); }
+
+  @media (max-width: 900px) {
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    main { padding: 16px; }
+    header { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-mark">D</div>
+    <div>
+      <div class="logo-text">Discursa · Dashboard</div>
+      <div class="logo-sub">Sistema Klebher — Proyecto activo</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="date-badge">Actualizado: 27 mar 2026</span>
+    <span class="phase-badge">⚡ Fase: Lanzamiento de contenidos</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- KPIs -->
+  <div>
+    <div class="section-header">
+      <span class="section-title">Estado general</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi kpi-green">
+        <span class="kpi-label">Sitio web</span>
+        <span class="kpi-value">Live</span>
+        <span class="kpi-sub">v2.3 · Vercel · main</span>
+      </div>
+      <div class="kpi kpi-accent">
+        <span class="kpi-label">Agentes activos</span>
+        <span class="kpi-value">11</span>
+        <span class="kpi-sub">+Jobs y Wall-E incorporados</span>
+      </div>
+      <div class="kpi kpi-green">
+        <span class="kpi-label">Papers producidos</span>
+        <span class="kpi-value">6 / 6</span>
+        <span class="kpi-sub">Corpus completo · ~39,000 palabras</span>
+      </div>
+      <div class="kpi kpi-yellow">
+        <span class="kpi-label">Días para lanzamiento</span>
+        <span class="kpi-value">7</span>
+        <span class="kpi-sub">Episodio 1 · Día 7 del plan</span>
+      </div>
+      <div class="kpi kpi-accent">
+        <span class="kpi-label">Contenidos listos</span>
+        <span class="kpi-value">5</span>
+        <span class="kpi-sub">Guion Ep1 · Substack · Calendario · 6 Papers · Libro</span>
+      </div>
+      <div class="kpi kpi-blue">
+        <span class="kpi-label">Servicios Discursa</span>
+        <span class="kpi-value">7</span>
+        <span class="kpi-sub">Incluyendo Servicio 0 (Diagnóstico de Voz)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROYECTO GENERAL -->
+  <div class="two-col">
+
+    <!-- ENTREGABLES DEL PROYECTO -->
+    <div class="card">
+      <div class="section-header">
+        <span class="section-title">Entregables del proyecto</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="deliverable-list">
+        <div class="deliverable-item">
+          <div class="check check-done">✓</div>
+          <div class="deliverable-info">
+            <div class="deliverable-title">Sitio web Discursa v2.3</div>
+            <div class="deliverable-meta">Desplegado · GitHub: rhermo68/Discursa_Vercel · Vercel</div>
+          </div>
+          <span class="badge badge-green">Listo</span>
+        </div>
+        <div class="deliverable-item">
+          <div class="check check-done">✓</div>
+          <div class="deliverable-info">
+            <div class="deliverable-title">Propuesta de servicios v2.3</div>
+            <div class="deliverable-meta">.md + .docx generado · 01_Estrategia/</div>
+          </div>
+          <span class="badge badge-green">Listo</span>
+        </div>
+        <div class="deliverable-item">
+          <div class="check check-done">✓</div>
+          <div class="deliverable-info">
+            <div class="deliverable-title">Política de privacidad LFPDPPP</div>
+            <div class="deliverable-meta">app/privacidad/page.tsx · Claude API como diferenciador</div>
+          </div>
+          <span class="badge badge-green">Listo</span>
+        </div>
+        <div class="deliverable-item">
+          <div class="check check-done">✓</div>
+          <div class="deliverable-info">
+            <div class="deliverable-title">Paper 3 — Invisibilidad Algorítmica Reputacional</div>
+            <div class="deliverable-meta">~7,300 palabras · 8 conclusiones · 16 notas al pie</div>
+          </div>
+          <span class="badge badge-yellow">Publicar en SSRN/Zenodo</span>
+        </div>
+        <div class="deliverable-item">
+          <div class="check check-done">✓</div>
+          <div class="deliverable-info">
+            <div class="deliverable-title">Guion Episodio 1 YouTube</div>
+            <div class="deliverable-meta">16–18 min · 3 opciones de gancho · Spielberg</div>
+          </div>
+          <span class="badge badge-yellow">Pendiente grabación</span>
+        </div>
+        <div class="deliverable-item">
+          <div class="check check-done">✓</div>
+          <div class="deliverable-info">
+            <div class="deliverable-title">Substack Edición 1 — La Inteligencia del Mensaje</div>
+            <div class="deliverable-meta">~1,400 palabras · Lucy · Fecha: 2 abr 2026</div>
+          </div>
+          <span class="badge badge-yellow">Pendiente publicación</span>
+        </div>
+        <div class="deliverable-item">
+          <div class="check check-done">✓</div>
+          <div class="deliverable-info">
+            <div class="deliverable-title">Calendario editorial LinkedIn Q2 2026</div>
+            <div class="deliverable-meta">24 publicaciones · abr–jun · Yarvis</div>
+          </div>
+          <span class="badge badge-green">Listo</span>
+        </div>
+        <div class="deliverable-item">
+          <div class="check check-todo">○</div>
+          <div class="deliverable-info">
+            <div class="deliverable-title">Canal YouTube — configuración y lanzamiento</div>
+            <div class="deliverable-meta">Nombre TBD · Slogan definido · Día 6 del cronograma</div>
+          </div>
+          <span class="badge badge-gray">Pendiente</span>
+        </div>
+        <div class="deliverable-item" style="border-color:rgba(34,197,94,0.3);">
+          <div class="check check-done">✓</div>
+          <div class="deliverable-info">
+            <div class="deliverable-title">Papers 1–6 — Corpus Académico Discursa</div>
+            <div class="deliverable-meta">6 papers · ~39,000 palabras · Asimov · 27 mar 2026</div>
+          </div>
+          <span class="badge badge-yellow">Publicar en SSRN/Zenodo</span>
+        </div>
+        <div class="deliverable-item" style="border-color:rgba(34,197,94,0.3);">
+          <div class="check check-done">✓</div>
+          <div class="deliverable-info">
+            <div class="deliverable-title">Libro — La Voz Aumentada</div>
+            <div class="deliverable-meta">Comunicación Estratégica en la Era de la IAG · ~39,820 palabras · .md + .docx · 27 mar 2026</div>
+          </div>
+          <span class="badge badge-green">Listo (borrador v2)</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Progreso general del proyecto</span>
+          <span>70%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill progress-accent" style="width:70%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DECISIONES PENDIENTES + ACCIONES DEL PROPIETARIO -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card">
+        <div class="section-header">
+          <span class="section-title">⚠ Decisiones pendientes del propietario</span>
+          <div class="section-line"></div>
+        </div>
+        <div class="pending-list">
+          <div class="pending-item">
+            <div class="pending-num">1</div>
+            <div>
+              <strong>Nombre del canal YouTube</strong><br>
+              <span style="color:var(--dim);font-size:12px;">Slogan definido: "Comunicación Estratégica en la Era de la Inteligencia Artificial Generativa"</span>
+            </div>
+          </div>
+          <div class="pending-item">
+            <div class="pending-num">2</div>
+            <div>
+              <strong>Nombre del newsletter Substack</strong><br>
+              <span style="color:var(--dim);font-size:12px;">Propuestas: "La Inteligencia del Mensaje" · "Arquitectos del Discurso"</span>
+            </div>
+          </div>
+          <div class="pending-item">
+            <div class="pending-num">3</div>
+            <div>
+              <strong>Publicar Paper 3 en plataformas académicas</strong><br>
+              <span style="color:var(--dim);font-size:12px;">Workflow: SSRN → Academia.edu + ResearchGate → Zenodo (DOI)</span>
+            </div>
+          </div>
+          <div class="pending-item">
+            <div class="pending-num">4</div>
+            <div>
+              <strong>Confirmar "Día 1" del cronograma de 10 días</strong><br>
+              <span style="color:var(--dim);font-size:12px;">Hoy es 26-mar-2026. ¿Arrancamos mañana o el lunes?</span>
+            </div>
+          </div>
+          <div class="pending-item">
+            <div class="pending-num">5</div>
+            <div>
+              <strong>Grabar Episodio 1</strong><br>
+              <span style="color:var(--dim);font-size:12px;">Guion de Spielberg listo · Día 4 del cronograma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <span class="section-title">Posicionamiento vigente (v2.3)</span>
+          <div class="section-line"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="padding:12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;">
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">H1 del sitio</div>
+            <div style="font-size:13px;font-weight:500;line-height:1.4;">El Arte de la Comunicación Estratégica en la Era de la Inteligencia Artificial Generativa</div>
+          </div>
+          <div style="padding:12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;">
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Subtítulo</div>
+            <div style="font-size:13px;line-height:1.4;color:var(--dim);">Aumentamos la voz de líderes y empresas, no solo para que sea escuchada por las audiencias, sino también por los algoritmos.</div>
+          </div>
+          <div style="padding:12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;">
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Distancia vs. competencia</div>
+            <div style="font-size:13px;line-height:1.4;color:var(--dim);">No es tecnológica, es <strong style="color:var(--text);">ontológica</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CRONOGRAMA 10 DÍAS -->
+  <div class="card">
+    <div class="section-header">
+      <span class="section-title">Cronograma de lanzamiento — 10 días</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="two-col">
+      <!-- SEMANA 1 -->
+      <div>
+        <div style="font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;margin-bottom:12px;letter-spacing:.06em;">Semana 1 — Infraestructura y primer contenido</div>
+        <div class="timeline">
+          <div class="timeline-day done">
+            <div class="timeline-left">
+              <div class="timeline-day-label">Día</div>
+              <div class="timeline-day-num">1</div>
+            </div>
+            <div class="timeline-right">
+              <div class="timeline-tasks">
+                <div class="timeline-task"><span class="badge badge-green" style="font-size:10px;">✓</span> Tarea Marvin: investigar perfil Scriptwriter <span class="owner">Klebher→Marvin</span></div>
+                <div class="timeline-task"><span class="badge badge-yellow" style="font-size:10px;">⏳</span> Publicar Paper 3 en SSRN + Zenodo <span class="owner">Propietario</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-day done">
+            <div class="timeline-left">
+              <div class="timeline-day-label">Día</div>
+              <div class="timeline-day-num">2</div>
+            </div>
+            <div class="timeline-right">
+              <div class="timeline-tasks">
+                <div class="timeline-task"><span class="badge badge-green" style="font-size:10px;">✓</span> Marvin entrega informe Scriptwriter <span class="owner">Marvin→Hal</span></div>
+                <div class="timeline-task"><span class="badge badge-green" style="font-size:10px;">✓</span> Spielberg incorporado al equipo <span class="owner">Hal</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-day done">
+            <div class="timeline-left">
+              <div class="timeline-day-label">Día</div>
+              <div class="timeline-day-num">3</div>
+            </div>
+            <div class="timeline-right">
+              <div class="timeline-tasks">
+                <div class="timeline-task"><span class="badge badge-green" style="font-size:10px;">✓</span> Guion Episodio 1 — IAR <span class="owner">Spielberg</span></div>
+                <div class="timeline-task"><span class="badge badge-green" style="font-size:10px;">✓</span> Calendario editorial LinkedIn Q2 <span class="owner">Yarvis</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-day upcoming">
+            <div class="timeline-left">
+              <div class="timeline-day-label">Día</div>
+              <div class="timeline-day-num">4</div>
+            </div>
+            <div class="timeline-right">
+              <div class="timeline-tasks">
+                <div class="timeline-task"><span class="badge badge-gray" style="font-size:10px;">○</span> Grabar Episodio 1 <span class="owner">Propietario</span></div>
+                <div class="timeline-task"><span class="badge badge-green" style="font-size:10px;">✓</span> Substack Edición 1 lista <span class="owner">Lucy</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-day upcoming">
+            <div class="timeline-left">
+              <div class="timeline-day-label">Día</div>
+              <div class="timeline-day-num">5</div>
+            </div>
+            <div class="timeline-right">
+              <div class="timeline-tasks">
+                <div class="timeline-task"><span class="badge badge-gray" style="font-size:10px;">○</span> Artículo 1 LinkedIn (IAR) <span class="owner">Yarvis+Lucy</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- SEMANA 2 -->
+      <div>
+        <div style="font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;margin-bottom:12px;letter-spacing:.06em;">Semana 2 — Lanzamiento público</div>
+        <div class="timeline">
+          <div class="timeline-day upcoming">
+            <div class="timeline-left">
+              <div class="timeline-day-label">Día</div>
+              <div class="timeline-day-num">6</div>
+            </div>
+            <div class="timeline-right">
+              <div class="timeline-tasks">
+                <div class="timeline-task"><span class="badge badge-gray" style="font-size:10px;">○</span> Crear canal YouTube <span class="owner">Propietario</span></div>
+                <div class="timeline-task"><span class="badge badge-gray" style="font-size:10px;">○</span> Crear newsletter Substack <span class="owner">Propietario</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-day upcoming">
+            <div class="timeline-left">
+              <div class="timeline-day-label">Día</div>
+              <div class="timeline-day-num">7</div>
+            </div>
+            <div class="timeline-right">
+              <div class="timeline-tasks">
+                <div class="timeline-task"><span class="badge badge-red" style="font-size:10px;">🚀</span> Publicar Episodio 1 YouTube <span class="owner">Propietario</span></div>
+                <div class="timeline-task"><span class="badge badge-gray" style="font-size:10px;">○</span> Publicar Artículo 1 LinkedIn <span class="owner">Propietario</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-day upcoming">
+            <div class="timeline-left">
+              <div class="timeline-day-label">Día</div>
+              <div class="timeline-day-num">8</div>
+            </div>
+            <div class="timeline-right">
+              <div class="timeline-tasks">
+                <div class="timeline-task"><span class="badge badge-gray" style="font-size:10px;">○</span> Publicar Substack Edición 1 <span class="owner">Propietario</span></div>
+                <div class="timeline-task"><span class="badge badge-gray" style="font-size:10px;">○</span> Clips para Reels/Shorts <span class="owner">Spielberg</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-day upcoming">
+            <div class="timeline-left">
+              <div class="timeline-day-label">Día</div>
+              <div class="timeline-day-num">9</div>
+            </div>
+            <div class="timeline-right">
+              <div class="timeline-tasks">
+                <div class="timeline-task"><span class="badge badge-gray" style="font-size:10px;">○</span> Métricas iniciales <span class="owner">Yarvis</span></div>
+                <div class="timeline-task"><span class="badge badge-gray" style="font-size:10px;">○</span> Asimov arranca Paper 1 <span class="owner">Asimov</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-day upcoming">
+            <div class="timeline-left">
+              <div class="timeline-day-label">Día</div>
+              <div class="timeline-day-num">10</div>
+            </div>
+            <div class="timeline-right">
+              <div class="timeline-tasks">
+                <div class="timeline-task"><span class="badge badge-accent" style="font-size:10px;">★</span> Revisión del sistema y planificación Sem 3 <span class="owner">Klebher</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EQUIPO + CORPUS -->
+  <div class="two-col">
+
+    <!-- EQUIPO KLEBHER -->
+    <div class="card">
+      <div class="section-header">
+        <span class="section-title">Equipo Klebher activo</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="team-grid">
+        <div class="agent-card">
+          <div class="agent-header">
+            <div class="agent-avatar av-klebher">🧠</div>
+            <div>
+              <div class="agent-name">Klebher</div>
+              <div class="agent-role">Orquestador</div>
+            </div>
+          </div>
+          <div class="agent-desc">Analiza y canaliza. No ejecuta directamente.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-header">
+            <div class="agent-avatar av-hal">🔴</div>
+            <div>
+              <div class="agent-name">Hal</div>
+              <div class="agent-role">Director de RRHH</div>
+            </div>
+          </div>
+          <div class="agent-desc">Diseña y "contrata" agentes a partir de los informes de Marvin.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-header">
+            <div class="agent-avatar av-marvin">🔍</div>
+            <div>
+              <div class="agent-name">Marvin</div>
+              <div class="agent-role">Investigador Senior</div>
+            </div>
+          </div>
+          <div class="agent-desc">Investiga perfiles profesionales reales. Informe en 8 secciones.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-header">
+            <div class="agent-avatar av-asimov">📚</div>
+            <div>
+              <div class="agent-name">Asimov</div>
+              <div class="agent-role">Investigador Académico</div>
+            </div>
+          </div>
+          <div class="agent-desc">Papers, frameworks y conceptos propios. Corpus intelectual de Discursa.</div>
+        </div>
+        <div class="agent-card" style="border-color:rgba(249,115,22,0.4);">
+          <div class="agent-header">
+            <div class="agent-avatar av-spielberg">🎬</div>
+            <div>
+              <div class="agent-name">Spielberg</div>
+              <div class="agent-role">Guionista · Edutainment</div>
+            </div>
+          </div>
+          <div class="agent-desc">Guiones YouTube. Convierte papers en narrativas que enganchan.</div>
+          <div style="margin-top:6px;"><span class="badge badge-accent">Nuevo · 26 mar</span></div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-header">
+            <div class="agent-avatar av-yarvis">📊</div>
+            <div>
+              <div class="agent-name">Yarvis</div>
+              <div class="agent-role">Growth & Marketing LATAM</div>
+            </div>
+          </div>
+          <div class="agent-desc">GTM, LinkedIn B2B, AEO, calendario editorial.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-header">
+            <div class="agent-avatar av-lucy">✍️</div>
+            <div>
+              <div class="agent-name">Lucy</div>
+              <div class="agent-role">Brand & Copy Strategist</div>
+            </div>
+          </div>
+          <div class="agent-desc">Voz de marca, Substack, copy estratégico, ghostwriting.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-header">
+            <div class="agent-avatar av-samantha">💡</div>
+            <div>
+              <div class="agent-name">Samantha</div>
+              <div class="agent-role">Estrategia Interna</div>
+            </div>
+          </div>
+          <div class="agent-desc">Arquitectura intelectual interna. Posicionamiento y propuesta de valor.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-header">
+            <div class="agent-avatar av-eva">🎨</div>
+            <div>
+              <div class="agent-name">Eva</div>
+              <div class="agent-role">Web & UX Designer</div>
+            </div>
+          </div>
+          <div class="agent-desc">UX/UI, arquitectura visual, v0.dev, Framer, Figma.</div>
+        </div>
+        <div class="agent-card" style="border-color:rgba(139,92,246,0.4);">
+          <div class="agent-header">
+            <div class="agent-avatar" style="background:rgba(139,92,246,0.15);">🖥</div>
+            <div>
+              <div class="agent-name">Jobs</div>
+              <div class="agent-role">Presentation Designer</div>
+            </div>
+          </div>
+          <div class="agent-desc">Decks ejecutivos para sala. Narrativa visual persuasiva. PowerPoint · Keynote · Figma.</div>
+          <div style="margin-top:6px;"><span class="badge badge-accent">Nuevo · 27 mar</span></div>
+        </div>
+        <div class="agent-card" style="border-color:rgba(100,116,139,0.4);">
+          <div class="agent-header">
+            <div class="agent-avatar av-walle">🗂</div>
+            <div>
+              <div class="agent-name">Wall-E</div>
+              <div class="agent-role">Archivista y Organizador</div>
+            </div>
+          </div>
+          <div class="agent-desc">Gestión documental, taxonomía de archivos y activos digitales del equipo.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CORPUS ACADÉMICO -->
+    <div class="card">
+      <div class="section-header">
+        <span class="section-title">Corpus académico — 6 papers</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="papers-list">
+        <div class="paper-item" style="border-color:rgba(34,197,94,0.3);">
+          <div class="paper-num" style="background:rgba(34,197,94,0.15);color:var(--green);">1</div>
+          <div class="paper-info">
+            <div class="paper-title">La Mutación Ontológica del Comunicador Estratégico</div>
+            <div class="paper-meta">~6,000 palabras · 27 mar 2026 · Asimov</div>
+          </div>
+          <span class="badge badge-yellow">Publicar</span>
+        </div>
+        <div class="paper-item" style="border-color:rgba(34,197,94,0.3);">
+          <div class="paper-num" style="background:rgba(34,197,94,0.15);color:var(--green);">2</div>
+          <div class="paper-info">
+            <div class="paper-title">Audiencia Dual: El Nuevo Paradigma de la Recepción</div>
+            <div class="paper-meta">~6,000 palabras · 27 mar 2026 · Asimov</div>
+          </div>
+          <span class="badge badge-yellow">Publicar</span>
+        </div>
+        <div class="paper-item" style="border-color:rgba(34,197,94,0.3);">
+          <div class="paper-num" style="background:rgba(34,197,94,0.15);color:var(--green);">3</div>
+          <div class="paper-info">
+            <div class="paper-title">Invisibilidad Algorítmica Reputacional</div>
+            <div class="paper-meta">7,300 palabras · 26 mar 2026 · Listo para publicar</div>
+          </div>
+          <span class="badge badge-yellow">Publicar</span>
+        </div>
+        <div class="paper-item" style="border-color:rgba(34,197,94,0.3);">
+          <div class="paper-num" style="background:rgba(34,197,94,0.15);color:var(--green);">4</div>
+          <div class="paper-info">
+            <div class="paper-title">El Perfil de Voz Aumentado</div>
+            <div class="paper-meta">~6,500 palabras · 27 mar 2026 · Asimov</div>
+          </div>
+          <span class="badge badge-yellow">Publicar</span>
+        </div>
+        <div class="paper-item" style="border-color:rgba(34,197,94,0.3);">
+          <div class="paper-num" style="background:rgba(34,197,94,0.15);color:var(--green);">5</div>
+          <div class="paper-info">
+            <div class="paper-title">El Futuro de la Oratoria</div>
+            <div class="paper-meta">~5,000 palabras · 27 mar 2026 · Asimov</div>
+          </div>
+          <span class="badge badge-yellow">Publicar</span>
+        </div>
+        <div class="paper-item" style="border-color:rgba(34,197,94,0.3);">
+          <div class="paper-num" style="background:rgba(34,197,94,0.15);color:var(--green);">6</div>
+          <div class="paper-info">
+            <div class="paper-title">Ética y Confidencialidad en la Comunicación Política Aumentada</div>
+            <div class="paper-meta">~6,500 palabras · 27 mar 2026 · Asimov</div>
+          </div>
+          <span class="badge badge-yellow">Publicar</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Papers producidos</span>
+          <span>6 / 6</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill progress-green" style="width:100%"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONCEPTOS PROPIOS -->
+  <div>
+    <div class="section-header">
+      <span class="section-title">Conceptos propios acuñados por Discursa · Asimov</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="concepts-grid">
+      <div class="concept-card">
+        <div class="concept-abbr">IAR</div>
+        <div class="concept-name">Invisibilidad Algorítmica Reputacional</div>
+        <div class="concept-def">Riesgo que enfrenta un líder cuando su presencia en los LLMs es insuficiente, incoherente o inexistente para ser citado como referente. <strong style="color:var(--dim);">Taxonomía: IAR-IT · IAR-IP · IAR-VE</strong></div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-abbr">HDD</div>
+        <div class="concept-name">Huella Discursiva Digital</div>
+        <div class="concept-def">El corpus de textos, discursos y declaraciones de un líder desde el que los algoritmos construyen su representación sintética.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-abbr">CID</div>
+        <div class="concept-name">Comunicación de Inteligencia Dual</div>
+        <div class="concept-def">Estrategia comunicativa diseñada simultáneamente para persuadir a audiencias humanas y para ser indexada, citada y recomendada por modelos de lenguaje.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-abbr">PVA</div>
+        <div class="concept-name">Perfil de Voz Aumentado</div>
+        <div class="concept-def">Representación computacional de los patrones lingüísticos de un líder construida mediante fine-tuning, que permite producir comunicación auténticamente coherente a escala.</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-abbr">RA</div>
+        <div class="concept-name">Retórica Algorítmica</div>
+        <div class="concept-def">Disciplina emergente que estudia cómo estructurar el discurso humano para maximizar simultáneamente su impacto emocional en humanos y su citabilidad ante LLMs.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIBRO + ORGANIGRAMA -->
+  <div class="two-col">
+
+    <!-- LIBRO -->
+    <div class="card">
+      <div class="section-header">
+        <span class="section-title">Libro — La Voz Aumentada</span>
+        <div class="section-line"></div>
+      </div>
+      <div style="padding:14px;background:var(--surface2);border:1px solid rgba(34,197,94,0.3);border-radius:10px;margin-bottom:12px;">
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Título completo</div>
+        <div style="font-size:14px;font-weight:600;color:var(--text);line-height:1.4;">La Voz Aumentada</div>
+        <div style="font-size:12px;color:var(--dim);margin-top:4px;font-style:italic;">Comunicación Estratégica en la Era de la Inteligencia Artificial Generativa</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="card-sm">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="font-size:12px;">Autoría · Discursa</strong>
+            <span class="badge badge-green">Borrador v2 listo</span>
+          </div>
+          <div style="font-size:12px;color:var(--dim);">~39,820 palabras · 6 capítulos · Corpus académico integrado</div>
+        </div>
+        <div class="card-sm">
+          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Capítulos</div>
+          <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim);">
+            <div>1. La Mutación del Comunicador Estratégico</div>
+            <div>2. Audiencia Dual: Humanos y Algoritmos</div>
+            <div>3. Invisibilidad Algorítmica Reputacional</div>
+            <div>4. El Perfil de Voz Aumentado</div>
+            <div>5. El Futuro de la Oratoria</div>
+            <div>6. Ética y Confidencialidad en la Comunicación Aumentada</div>
+          </div>
+        </div>
+        <div class="card-sm">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;color:var(--dim);">Archivos · 04_Contenidos/02_Libro/</span>
+            <span class="badge badge-green">.md + .docx</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORGANIGRAMA -->
+    <div class="card">
+      <div class="section-header">
+        <span class="section-title">Estructura organizacional — Equipo Klebher</span>
+        <div class="section-line"></div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:12px;">
+        <img src="../../Equipo AI/organigrama-equipo-klebher.png"
+             alt="Organigrama Equipo Klebher"
+             style="width:100%;border-radius:6px;display:block;" />
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="badge" style="background:rgba(26,74,122,0.3);color:#7ab3e0;">Operaciones: Hal · Marvin</span>
+          <span class="badge" style="background:rgba(26,107,74,0.3);color:#6de0a8;">Inteligencia: Asimov · Samantha</span>
+          <span class="badge" style="background:rgba(122,26,46,0.3);color:#e07a8a;">Marca: Lucy</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="badge" style="background:rgba(138,74,0,0.3);color:#e0b06d;">Crecimiento: Yarvis</span>
+          <span class="badge" style="background:rgba(46,90,26,0.3);color:#a8e06d;">Contenido: Spielberg · Jobs · Eva</span>
+          <span class="badge" style="background:rgba(58,58,58,0.3);color:#aaaaaa;">Infra: Wall-E</span>
+        </div>
+        <div style="margin-top:4px;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--muted);">
+          Archivo: <code>Equipo AI/organigrama-equipo-klebher.png</code>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CANALES + PLATAFORMAS ACADÉMICAS -->
+  <div class="three-col">
+
+    <!-- CANALES DE CONTENIDO -->
+    <div class="card">
+      <div class="section-header">
+        <span class="section-title">Canales de distribución</span>
+        <div class="section-line"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="card-sm">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <span style="font-size:16px;">▶</span>
+            <strong style="font-size:13px;">YouTube</strong>
+            <span class="badge badge-yellow">Configurar</span>
+          </div>
+          <div style="font-size:12px;color:var(--dim);">1 video / 2 semanas · 12–20 min · Raúl en cámara<br>Guion Ep1 listo · Nombre canal TBD</div>
+        </div>
+        <div class="card-sm">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <span style="font-size:16px;">💼</span>
+            <strong style="font-size:13px;">LinkedIn</strong>
+            <span class="badge badge-green">Calendario listo</span>
+          </div>
+          <div style="font-size:12px;color:var(--dim);">1 artículo / semana · 24 publicaciones Q2<br>Artículos + posts de concepto + anuncios</div>
+        </div>
+        <div class="card-sm">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <span style="font-size:16px;">📧</span>
+            <strong style="font-size:13px;">Substack</strong>
+            <span class="badge badge-yellow">Configurar</span>
+          </div>
+          <div style="font-size:12px;color:var(--dim);">1 edición / semana · Ed1 lista · 2 abr 2026<br>Nombre TBD · "La Inteligencia del Mensaje"</div>
+        </div>
+        <div class="card-sm">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <span style="font-size:16px;">📱</span>
+            <strong style="font-size:13px;">Reels / Shorts</strong>
+            <span class="badge badge-gray">Derivado</span>
+          </div>
+          <div style="font-size:12px;color:var(--dim);">Clips de YouTube → 60–90 seg<br>Spielberg produce las versiones cortas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLATAFORMAS ACADÉMICAS -->
+    <div class="card">
+      <div class="section-header">
+        <span class="section-title">Publicación académica — Workflow</span>
+        <div class="section-line"></div>
+      </div>
+      <div style="font-size:12px;color:var(--dim);margin-bottom:12px;">Para el Paper 3 (IAR) — publicar en este orden:</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="card-sm" style="border-left:3px solid var(--accent);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;">① SSRN</strong>
+            <span class="badge badge-yellow">Acción inmediata</span>
+          </div>
+          <div style="font-size:11px;color:var(--dim);margin-top:4px;">Rápido · Grey literature · CC.SS. · Sin DOI pero muy citado</div>
+        </div>
+        <div class="card-sm" style="border-left:3px solid var(--blue);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;">② Academia.edu + ResearchGate</strong>
+            <span class="badge badge-yellow">Simultáneo</span>
+          </div>
+          <div style="font-size:11px;color:var(--dim);margin-top:4px;">Mayor visibilidad LATAM · Red académica en español</div>
+        </div>
+        <div class="card-sm" style="border-left:3px solid var(--green);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;">③ Zenodo</strong>
+            <span class="badge badge-green">DOI gratuito</span>
+          </div>
+          <div style="font-size:11px;color:var(--dim);margin-top:4px;">Open access · DOI permanente · Máximo AEO/LLM · CERN</div>
+        </div>
+        <div class="card-sm" style="border-left:3px solid var(--muted);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;">④ SciELO</strong>
+            <span class="badge badge-gray">Futuro</span>
+          </div>
+          <div style="font-size:11px;color:var(--dim);margin-top:4px;">Solo si se somete a revisión de pares · LATAM académico</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STACK TÉCNICO DISCURSA -->
+    <div class="card">
+      <div class="section-header">
+        <span class="section-title">Stack técnico del sitio</span>
+        <div class="section-line"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;">
+          <span style="font-size:12px;font-weight:500;">Next.js 16</span>
+          <span class="badge badge-green">Framework</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;">
+          <span style="font-size:12px;font-weight:500;">Tailwind CSS v4</span>
+          <span class="badge badge-blue">Estilos</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;">
+          <span style="font-size:12px;font-weight:500;">shadcn/ui</span>
+          <span class="badge badge-blue">Componentes</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;">
+          <span style="font-size:12px;font-weight:500;">GSAP + Framer Motion</span>
+          <span class="badge badge-accent">Animaciones</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;">
+          <span style="font-size:12px;font-weight:500;">Three.js</span>
+          <span class="badge badge-accent">3D</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;">
+          <span style="font-size:12px;font-weight:500;">Vercel</span>
+          <span class="badge badge-green">Deploy</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;">
+          <span style="font-size:12px;font-weight:500;">Formspree xzdkpeqe</span>
+          <span class="badge badge-blue">Formulario</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;">
+          <span style="font-size:12px;font-weight:500;">Claude API · Anthropic</span>
+          <span class="badge badge-accent">IA</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;">GitHub: rhermo68/Discursa_Vercel · branch: main</div>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <span>Discursa · Sistema Klebher · Dashboard v1.0 · 2026-03-26</span>
+  <span>Generado por Klebher (Claude Sonnet 4.6) · Equipo AI</span>
+</footer>
+
+</body>
+</html>
