@@ -93,7 +93,7 @@ Conforme emerjan workflows recurrentes, crearemos skills:
 ## Mantenimiento
 
 - **Semanal:** Revisar @context/current-priorities.md (¿sigue igual?)
-- **Mensual:** ¿Cambios en focos? Actualizar prioritiesArchive completados. Agregar referencias.
+- **Mensual:** ¿Cambios en focos? Actualizar priorities. Archive completados. Agregar referencias.
 - **Trimestral:** Actualizar @context/goals.md (nuevo quarter)
 - **Continuo:** Log decisiones en @decisions/log.md. Build skills cuando repites workflows.
 
