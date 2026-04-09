@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "last_updated": "2026-04-07",
+    "system": "Klebher",
+    "version": "1.0"
+  },
+  "contexts": {
+    "libro": {
+      "name": "La Voz Aumentada",
+      "status": "en_redaccion",
+      "progress": 75,
+      "deadline": "2026-05-15",
+      "days_remaining": 38,
+      "team": ["Asimov", "Spielberg"],
+      "dedication": "4 horas diarias"
+    },
+    "meridiano99": {
+      "name": "Meridiano99",
+      "status": "activo",
+      "dedication": "50%",
+      "projects": ["SMMP", "PEMEX"],
+      "cadence": "Zoom semanal",
+      "team": ["Marvin", "Lucy"],
+      "revenue": "principal"
+    },
+    "meridiano99_projects": {
+      "SMMP": {
+        "name": "SMMP — Sistema Mexiquense de Medios Públicos",
+        "client": "SMMP",
+        "status": "activo",
+        "last_deliverable": "Tarjetas de apoyo (Comisión Estatal de Derechos Humanos)",
+        "last_deliverable_date": "2026-04-07",
+        "contact": "Director General"
+      },
+      "PEMEX": {
+        "name": "PEMEX — Rebranding & Crisis Reputacional",
+        "client": "PEMEX",
+        "status": "activo",
+        "last_deliverable": "Propuesta de Rebranding y Transformación Narrativa",
+        "last_deliverable_date": "2026-04-07",
+        "contact": "Equipo Estratégico"
+      }
+    },
+    "discursa": {
+      "name": "Discursa",
+      "status": "pre_lanzamiento",
+      "phase": "manuales_en_curso",
+      "deadline": "2026-05-20",
+      "services": 9,
+      "team": ["Lucy", "Samantha", "Yarvis"]
+    },
+    "personal": {
+      "name": "Vida Personal",
+      "status": "en_progreso",
+      "goal": "10 dominadas",
+      "deadline": "2026-06-30",
+      "progress": 30,
+      "team": ["Wall-E"]
+    }
+  },
+  "team": {
+    "total": 12,
+    "active": 11,
+    "pending": 1,
+    "members": [
+      {
+        "name": "Klebher",
+        "role": "Orquestador Central",
+        "status": "active"
+      },
+      {
+        "name": "HAL",
+        "role": "RRHH — Diseña y contrata agentes",
+        "status": "active"
+      },
+      {
+        "name": "Marvin",
+        "role": "Investigador Senior",
+        "status": "active",
+        "assignment": "Meridiano99 + Análisis"
+      },
+      {
+        "name": "Asimov",
+        "role": "Investigador Académico",
+        "status": "active",
+        "assignment": "Libro — Validación académica"
+      },
+      {
+        "name": "Samantha",
+        "role": "Estratega de Posicionamiento",
+        "status": "active",
+        "assignment": "Discursa — Estrategia de lanzamiento"
+      },
+      {
+        "name": "Lucy",
+        "role": "Brand & Copy Strategist",
+        "status": "active",
+        "assignment": "Discursa + Meridiano99 — Manuales + Contenidos"
+      },
+      {
+        "name": "Yarvis",
+        "role": "Growth & Marketing LATAM",
+        "status": "active",
+        "assignment": "Discursa — Promoción agresiva"
+      },
+      {
+        "name": "Spielberg",
+        "role": "Guionista de Edutainment",
+        "status": "active",
+        "assignment": "Libro — Narrativa y estructura"
+      },
+      {
+        "name": "Jobs",
+        "role": "Presentation Designer",
+        "status": "active"
+      },
+      {
+        "name": "Eva",
+        "role": "Web & UX Designer",
+        "status": "active",
+        "assignment": "Discursa — Sitio web Next.js"
+      },
+      {
+        "name": "Wall-E",
+        "role": "Archivista y Organizador",
+        "status": "active",
+        "assignment": "Personal — Tracking y organización"
+      },
+      {
+        "name": "Saul",
+        "role": "Por definir",
+        "status": "pending"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "date": "2026-05-15",
+      "title": "Publicar Libro 'La Voz Aumentada'",
+      "status": "on_track",
+      "context": "libro"
+    },
+    {
+      "date": "2026-05-20",
+      "title": "9 Manuales de Discursa Completados",
+      "status": "on_track",
+      "context": "discursa"
+    },
+    {
+      "date": "2026-06-30",
+      "title": "Meta Física: 10 Dominadas",
+      "status": "in_progress",
+      "context": "personal"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "title": "Terminar 'La Voz Aumentada'",
+      "status": "en_redaccion",
+      "progress": 75,
+      "deadline": "2026-05-15"
+    },
+    {
+      "rank": 2,
+      "title": "Mantener Ingresos Meridiano99",
+      "status": "activo",
+      "progress": 100,
+      "cadence": "semanal"
+    },
+    {
+      "rank": 3,
+      "title": "Preparar Lanzamiento Discursa",
+      "status": "pre_lanzamiento",
+      "progress": 50,
+      "deadline": "2026-05-20"
+    }
+  ]
+}

@@ -3,22 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Klebher</title>
+  <title>Klebher — Dashboard Ejecutivo</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
+      /* Colores base */
       --bg: #0f1117;
       --surface: #1a1d27;
       --surface2: #22263a;
       --border: #2e3354;
-      --accent: #6c63ff;
-      --accent2: #a78bfa;
       --text: #e2e8f0;
       --text-muted: #8892a4;
-      --success: #34d399;
-      --warning: #fbbf24;
-      --danger: #f87171;
+
+      /* Contextos */
+      --discursa: #6c63ff;
+      --meridiano: #3b82f6;
+      --libro: #10b981;
+      --personal: #f97316;
+      --aprendizaje: #eab308;
+      --calendar: #ec4899;
+      --equipo: #8b5cf6;
+      --reuniones: #06b6d4;
+      --reflexiones: #f59e0b;
+      --finanzas: #14b8a6;
     }
 
     body {
@@ -32,26 +40,27 @@
 
     /* SIDEBAR */
     aside {
-      width: 220px;
-      min-width: 220px;
+      width: 240px;
+      min-width: 240px;
       background: var(--surface);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       padding: 24px 0;
+      overflow-y: auto;
     }
 
     .logo {
-      padding: 0 20px 28px;
+      padding: 0 20px 24px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
     .logo h1 {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
       letter-spacing: 1px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      background: linear-gradient(135deg, var(--discursa), var(--meridiano));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -59,20 +68,34 @@
     .logo p {
       font-size: 11px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 4px;
       letter-spacing: 0.5px;
+    }
+
+    .nav-section {
+      padding: 0 0 16px;
+      margin-bottom: 8px;
+    }
+
+    .nav-section-title {
+      padding: 0 20px 8px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     nav button {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       width: 100%;
-      padding: 11px 20px;
+      padding: 10px 20px;
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
       text-align: left;
       transition: all 0.15s;
@@ -81,23 +104,24 @@
 
     nav button:hover {
       color: var(--text);
-      background: var(--surface2);
+      background: rgba(255, 255, 255, 0.04);
     }
 
     nav button.active {
-      color: var(--accent2);
-      background: rgba(108, 99, 255, 0.1);
-      border-left-color: var(--accent);
+      color: var(--text);
+      background: rgba(108, 99, 255, 0.15);
+      border-left-color: var(--discursa);
     }
 
-    nav button .icon { font-size: 16px; }
+    nav button .icon { font-size: 16px; width: 20px; }
 
     .sidebar-footer {
       margin-top: auto;
       padding: 16px 20px 0;
       border-top: 1px solid var(--border);
-      font-size: 11px;
+      font-size: 10px;
       color: var(--text-muted);
+      text-align: center;
     }
 
     /* MAIN */
@@ -109,32 +133,21 @@
     }
 
     header {
-      padding: 20px 32px;
+      padding: 24px 32px;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       background: var(--surface);
     }
 
-    header h2 { font-size: 18px; font-weight: 600; }
-    header p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-
-    .stats {
-      display: flex;
-      gap: 12px;
+    header h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
     }
 
-    .stat {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 14px;
+    header p {
       font-size: 12px;
       color: var(--text-muted);
     }
-
-    .stat strong { color: var(--accent2); }
 
     /* CONTENT */
     .content {
@@ -143,105 +156,425 @@
       padding: 28px 32px;
     }
 
-    /* EMPTY STATE */
-    .empty {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 60%;
-      color: var(--text-muted);
-      gap: 12px;
+    /* DASHBOARD GRID */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
     }
 
-    .empty .big-icon { font-size: 48px; opacity: 0.3; }
-    .empty h3 { font-size: 16px; color: var(--text-muted); font-weight: 500; }
-    .empty p { font-size: 13px; opacity: 0.7; }
-
-    /* TABLE */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    thead th {
+    .card {
       background: var(--surface2);
-      padding: 12px 16px;
-      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      transition: all 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--discursa);
+      background: rgba(108, 99, 255, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-icon {
+      font-size: 28px;
+    }
+
+    .card-title {
+      font-size: 14px;
       font-weight: 600;
+    }
+
+    .card-subtitle {
       font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
       color: var(--text-muted);
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
     }
 
-    tbody tr {
-      border-bottom: 1px solid var(--border);
-      transition: background 0.1s;
-    }
-
-    tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: rgba(108, 99, 255, 0.05); }
-
-    tbody td {
-      padding: 11px 16px;
-      color: var(--text);
-      vertical-align: top;
-      max-width: 260px;
+    .progress-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
       overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.3s;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
     }
 
     .badge {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 4px 10px;
       border-radius: 12px;
       font-size: 11px;
       font-weight: 500;
+      margin-bottom: 12px;
     }
 
-    .badge-green { background: rgba(52,211,153,.15); color: var(--success); }
-    .badge-yellow { background: rgba(251,191,36,.15); color: var(--warning); }
-    .badge-purple { background: rgba(167,139,250,.15); color: var(--accent2); }
-    .badge-gray { background: rgba(136,146,164,.12); color: var(--text-muted); }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+    .badge-yellow { background: rgba(234, 179, 8, 0.15); color: #eab308; }
+    .badge-blue { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+    .badge-purple { background: rgba(108, 99, 255, 0.15); color: #a78bfa; }
+    .badge-orange { background: rgba(249, 115, 22, 0.15); color: #f97316; }
 
-    /* LOADING */
-    .loading {
+    /* SECTIONS */
+    .section-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 400px;
+      color: var(--text-muted);
+      gap: 16px;
+    }
+
+    .section-icon { font-size: 64px; opacity: 0.3; }
+    .section-title { font-size: 18px; color: var(--text-muted); font-weight: 500; }
+    .section-desc { font-size: 13px; opacity: 0.7; max-width: 300px; text-align: center; }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* STATS ROW */
+    .stats-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      flex: 1;
+      min-width: 200px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .stat-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stat-desc strong { color: var(--text); }
+
+    /* TEAM SECTION */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .team-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .team-card:hover {
+      border-color: var(--discursa);
+      background: rgba(108, 99, 255, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .team-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 200px;
-      color: var(--text-muted);
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .team-info {
+      flex: 1;
+    }
+
+    .team-name {
       font-size: 14px;
-      gap: 10px;
+      font-weight: 600;
+      margin-bottom: 4px;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .team-role {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 6px;
     }
 
-    .spinner {
-      width: 18px; height: 18px;
+    .team-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Colores de avatares por agente */
+    .team-avatar.klebher { background: linear-gradient(135deg, #ec4899, #f97316); }
+    .team-avatar.hal { background: #1a1a1a; border: 2px solid #e2e8f0; }
+    .team-avatar.marvin { background: linear-gradient(135deg, #6c63ff, #8b5cf6); }
+    .team-avatar.asimov { background: linear-gradient(135deg, #10b981, #14b8a6); }
+    .team-avatar.samantha { background: linear-gradient(135deg, #f97316, #eab308); }
+    .team-avatar.lucy { background: linear-gradient(135deg, #ec4899, #6c63ff); }
+    .team-avatar.yarvis { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+    .team-avatar.spielberg { background: linear-gradient(135deg, #f59e0b, #f97316); }
+    .team-avatar.jobs { background: linear-gradient(135deg, #000000, #374151); color: white; }
+    .team-avatar.eva { background: linear-gradient(135deg, #8b5cf6, #6c63ff); }
+    .team-avatar.walle { background: linear-gradient(135deg, #eab308, #f97316); }
+    .team-avatar.saul { background: linear-gradient(135deg, #f59e0b, #ec4899); }
+
+    /* ORGANIGRAMA EMPRESARIAL */
+    .org-structure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 0;
+    }
+
+    .org-row {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      gap: 20px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .org-box {
+      background: var(--surface2);
       border: 2px solid var(--border);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
+      border-radius: 6px;
+      padding: 16px;
+      text-align: center;
+      transition: all 0.2s;
+      min-width: 140px;
     }
 
-    /* SCROLLBAR */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    .org-box:hover {
+      border-color: var(--discursa);
+      background: rgba(108, 99, 255, 0.05);
+      transform: translateY(-3px);
+    }
+
+    .ceo-box {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(249, 115, 22, 0.15));
+      border: 2px solid #ec4899;
+      min-width: 220px;
+      padding: 20px;
+    }
+
+    .coo-box {
+      background: linear-gradient(135deg, rgba(108, 99, 255, 0.15), rgba(139, 92, 246, 0.15));
+      border: 2px solid #a78bfa;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dept-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      min-width: 160px;
+      padding: 12px;
+    }
+
+    .dept-box:hover {
+      border-color: var(--discursa);
+    }
+
+    .rrhh-box { border-color: #1a1a1a; }
+    .discursa-box { border-color: #6c63ff; }
+    .meridiano-box { border-color: #3b82f6; }
+    .libro-box { border-color: #10b981; }
+    .personal-box { border-color: #f97316; }
+
+    .box-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .box-role {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .box-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      margin: 0 auto 8px;
+    }
+
+    .box-avatar.small {
+      width: 35px;
+      height: 35px;
+      font-size: 16px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    .box-badge {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    /* Líneas conectoras */
+    .org-line-v {
+      width: 2px;
+      height: 25px;
+      background: var(--border);
+      margin: -5px 0;
+    }
+
+    .org-line-v.short {
+      height: 15px;
+    }
+
+    .org-line-dist {
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      position: relative;
+      margin: 15px 0;
+    }
+
+    .line-h {
+      width: 60%;
+      height: 2px;
+      background: var(--border);
+      position: absolute;
+      top: 0;
+      left: 20%;
+    }
+
+    .line-t-junction {
+      width: 2px;
+      height: 15px;
+      background: var(--border);
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .org-department {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .org-team {
+      position: relative;
+      margin-top: 10px;
+    }
+
+    .org-line-h-team {
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      margin-bottom: 15px;
+    }
+
+    .team-flex {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .team-member {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+      min-width: 80px;
+      transition: all 0.2s;
+    }
+
+    .team-member:hover {
+      border-color: var(--discursa);
+      background: rgba(108, 99, 255, 0.05);
+    }
+
+    .member-name {
+      font-size: 10px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .member-role {
+      font-size: 8px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .row-2 {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      max-width: 1400px;
+    }
   </style>
 </head>
 <body>
@@ -249,164 +582,620 @@
 <aside>
   <div class="logo">
     <h1>KLEBHER</h1>
-    <p>Sistema de gestión de equipo</p>
+    <p>Sistema Ejecutivo</p>
   </div>
+
   <nav id="nav">
-    <button class="active" data-table="conocimiento_base" data-label="Conocimiento Base" data-desc="Notas, aprendizajes y referencias">
-      <span class="icon">🧠</span> Conocimiento Base
-    </button>
-    <button data-table="reuniones" data-label="Reuniones" data-desc="Diario de reuniones y acuerdos">
-      <span class="icon">📅</span> Reuniones
-    </button>
-    <button data-table="contactos" data-label="Contactos" data-desc="Personas e interacciones">
-      <span class="icon">👤</span> Contactos
-    </button>
-    <button data-table="proyectos" data-label="Proyectos en Curso" data-desc="Estado y seguimiento de proyectos">
-      <span class="icon">🗂</span> Proyectos
-    </button>
-    <button data-table="archivos" data-label="Archivos" data-desc="Archivos organizados por Wall-e">
-      <span class="icon">📁</span> Archivos
-    </button>
+    <!-- Sección 1: Dashboard -->
+    <div class="nav-section">
+      <button class="active" data-view="dashboard" data-label="Dashboard" data-desc="Control visual general">
+        <span class="icon">📊</span> Dashboard
+      </button>
+    </div>
+
+    <!-- Sección 2-3: Personal y Finanzas -->
+    <div class="nav-section">
+      <div class="nav-section-title">Contextos Operativos</div>
+      <button data-view="personal" data-label="Personal" data-desc="Notas, ejercicio, familia">
+        <span class="icon">👤</span> Personal
+      </button>
+      <button data-view="finanzas" data-label="Finanzas" data-desc="Ingresos, gastos, metas">
+        <span class="icon">💰</span> Finanzas
+      </button>
+    </div>
+
+    <!-- Sección 4-5: Proyectos -->
+    <div class="nav-section">
+      <div class="nav-section-title">Proyectos Activos</div>
+      <button data-view="discursa" data-label="Discursa" data-desc="Comunicación estratégica + IA">
+        <span class="icon">📣</span> Discursa
+      </button>
+      <button data-view="meridiano99" data-label="Meridiano99" data-desc="Consultoría estratégica">
+        <span class="icon">🏢</span> Meridiano99
+      </button>
+    </div>
+
+    <!-- Sección 6-7: Knowledge -->
+    <div class="nav-section">
+      <div class="nav-section-title">Conocimiento</div>
+      <button data-view="reflexiones" data-label="Reflexiones" data-desc="Pensamientos e insights">
+        <span class="icon">💭</span> Reflexiones
+      </button>
+      <button data-view="aprendizaje" data-label="Aprendizaje" data-desc="Cursos, papers, libros">
+        <span class="icon">🧠</span> Aprendizaje
+      </button>
+    </div>
+
+    <!-- Sección 8-9: Tiempo -->
+    <div class="nav-section">
+      <div class="nav-section-title">Coordinación</div>
+      <button data-view="calendario" data-label="Calendario" data-desc="Hitos, tareas, deadlines">
+        <span class="icon">📅</span> Calendario
+      </button>
+      <button data-view="reuniones" data-label="Reuniones" data-desc="Minutas, llamadas, Zooms">
+        <span class="icon">🎙️</span> Reuniones
+      </button>
+    </div>
+
+    <!-- Sección 10: Equipo -->
+    <div class="nav-section">
+      <div class="nav-section-title">Organización</div>
+      <button data-view="equipo" data-label="Equipo" data-desc="Klebher + 11 agentes IA">
+        <span class="icon">👥</span> Equipo
+      </button>
+    </div>
   </nav>
-  <div class="sidebar-footer" id="db-status">Cargando base de datos…</div>
+
+  <div class="sidebar-footer">Klebher • v1.0</div>
 </aside>
 
 <main>
   <header>
-    <div>
-      <h2 id="section-title">Conocimiento Base</h2>
-      <p id="section-desc">Notas, aprendizajes y referencias</p>
-    </div>
-    <div class="stats" id="stats"></div>
+    <h2 id="view-title">Dashboard Ejecutivo</h2>
+    <p id="view-desc">Control visual general de los 4 contextos operativos</p>
   </header>
+
   <div class="content" id="content">
-    <div class="loading"><div class="spinner"></div> Cargando…</div>
+    <!-- Dashboard será renderizado aquí -->
   </div>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
 <script>
-  let db = null;
-  let currentTable = 'conocimiento_base';
+  const VIEWS = {
+    dashboard: {
+      label: 'Dashboard Ejecutivo',
+      desc: 'Control visual general de los 4 contextos operativos',
+      icon: '📊',
+      content: () => {
+        return `
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-label">📖 Libro: La Voz Aumentada</div>
+              <div class="stat-value">75%</div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 75%; background: var(--libro);"></div>
+              </div>
+              <div class="stat-desc">Deadline: <strong>15 mayo 2026</strong></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">🏢 Meridiano99 (50%)</div>
+              <div class="stat-value">Activo</div>
+              <span class="badge badge-blue">Principal ingreso</span>
+              <div class="stat-desc">Zoom semanal • Crisis + Medios</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">📣 Discursa</div>
+              <div class="stat-value">Pre-lanzamiento</div>
+              <span class="badge badge-purple">Manuales en curso</span>
+              <div class="stat-desc">Lanzamiento post-mayo</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">💪 Vida Personal</div>
+              <div class="stat-value">10 Dominadas</div>
+              <span class="badge badge-orange">Meta: 30 junio</span>
+              <div class="stat-desc">Masa muscular ↑ • Grasa ↓</div>
+            </div>
+          </div>
 
-  const LABELS = {
-    conocimiento_base: { icon: '🧠', label: 'Conocimiento Base', desc: 'Notas, aprendizajes y referencias' },
-    reuniones:         { icon: '📅', label: 'Reuniones', desc: 'Diario de reuniones y acuerdos' },
-    contactos:         { icon: '👤', label: 'Contactos', desc: 'Personas e interacciones' },
-    proyectos:         { icon: '🗂', label: 'Proyectos en Curso', desc: 'Estado y seguimiento de proyectos' },
-    archivos:          { icon: '📁', label: 'Archivos', desc: 'Archivos organizados por Wall-e' },
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">📖</div>
+                <div>
+                  <div class="card-title">Libro: La Voz Aumentada</div>
+                  <div class="card-subtitle">Comunicación estratégica + IA generativa</div>
+                </div>
+              </div>
+              <div class="progress-label">
+                <span>Completitud:</span>
+                <strong>75%</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 75%; background: var(--libro);"></div>
+              </div>
+              <span class="badge badge-green">En redacción</span>
+              <p style="font-size: 12px; color: var(--text-muted);">
+                <strong>Deadline:</strong> 15 mayo 2026 (38 días)<br>
+                <strong>Equipo:</strong> Asimov, Spielberg<br>
+                <strong>Dedicación:</strong> 4 horas diarias
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">🏢</div>
+                <div>
+                  <div class="card-title">Meridiano99</div>
+                  <div class="card-subtitle">Consultoría de comunicación estratégica</div>
+                </div>
+              </div>
+              <span class="badge badge-blue">50% dedicación</span>
+              <p style="font-size: 12px; color: var(--text-muted);">
+                <strong>Proyectos activos:</strong><br>
+                • SMMP: Tarjetas de apoyo (04.07)<br>
+                • PEMEX: Propuesta Rebranding (04.07)<br>
+                <strong>Cadencia:</strong> Zoom semanal<br>
+                <strong>Equipo:</strong> Lucy, Marvin<br>
+                <span style="color: var(--meridiano); font-weight: 600;">→ Click "Meridiano99" para detalles</span>
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">📣</div>
+                <div>
+                  <div class="card-title">Discursa</div>
+                  <div class="card-subtitle">Agencia de comunicación estratégica + IA</div>
+                </div>
+              </div>
+              <span class="badge badge-purple">Pre-lanzamiento</span>
+              <p style="font-size: 12px; color: var(--text-muted);">
+                <strong>Fase actual:</strong><br>
+                • 9 servicios (Diagnóstico, Speechwriting, Perfil, etc)<br>
+                • Sitio Web Next.js (Vercel)<br>
+                <strong>Manuales:</strong> Antes del 20 mayo<br>
+                <strong>Equipo:</strong> Lucy, Samantha, Yarvis
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-icon">💪</div>
+                <div>
+                  <div class="card-title">Vida Personal</div>
+                  <div class="card-subtitle">Salud, aprendizaje, familia</div>
+                </div>
+              </div>
+              <div class="progress-label">
+                <span>Meta física (junio):</span>
+                <strong>10 dominadas</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 30%; background: var(--personal);"></div>
+              </div>
+              <span class="badge badge-orange">En progreso</span>
+              <p style="font-size: 12px; color: var(--text-muted);">
+                • Programa diario de ejercicio<br>
+                • Seguimiento nutricional<br>
+                • Integración familiar<br>
+                • Equipo: Wall-E (tracking)
+              </p>
+            </div>
+          </div>
+
+          <div class="card" style="background: var(--surface); border: 2px solid var(--border);">
+            <div class="card-header">
+              <div class="card-icon">⚙️</div>
+              <div>
+                <div class="card-title">Sistema Klebher</div>
+                <div class="card-subtitle">Orquestación de 11 agentes especializados</div>
+              </div>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted);">
+              <strong>Equipo AI Operativo:</strong> HAL • Marvin • Asimov • Samantha • Lucy • Yarvis • Spielberg • Jobs • Eva • Wall-E • Saul
+            </p>
+          </div>
+        `;
+      }
+    },
+
+    personal: {
+      label: 'Personal',
+      desc: 'Notas, ejercicio, alimentación, familia',
+      icon: '👤',
+      content: () => `
+        <div class="section-empty">
+          <div class="section-icon">👤</div>
+          <div class="section-title">Sección Personal</div>
+          <div class="section-desc">Notas, ejercicio diario, plan de alimentación, tracking familiar. Estructura en: <code>PERSONAL/notas</code>, <code>ejercicio</code>, <code>alimentacion</code>, <code>familia</code></div>
+        </div>
+      `
+    },
+
+    finanzas: {
+      label: 'Finanzas Personales',
+      desc: 'Ingresos, gastos, metas financieras',
+      icon: '💰',
+      content: () => `
+        <div class="section-empty">
+          <div class="section-icon">💰</div>
+          <div class="section-title">Finanzas Personales</div>
+          <div class="section-desc">Tracking de ingresos, gastos mensuales, proyecciones financieras y metas. Estructura en: <code>FINANZAS/tracking</code>, <code>metas</code>, <code>estado-actual</code></div>
+        </div>
+      `
+    },
+
+    discursa: {
+      label: 'Discursa',
+      desc: 'Libro, sitio web, estrategia marketing',
+      icon: '📣',
+      content: () => `
+        <div class="section-empty">
+          <div class="section-icon">📣</div>
+          <div class="section-title">Discursa</div>
+          <div class="section-desc">Proyecto: Agencia de comunicación estratégica + IA. Estructura: <code>DISCURSA/01_LIBRO</code>, <code>02_SITIO_WEB</code>, <code>03_MARKETING</code>, <code>04_SERVICIOS</code></div>
+        </div>
+      `
+    },
+
+    meridiano99: {
+      label: 'Meridiano99',
+      desc: 'Proyectos: SMMP, PEMEX',
+      icon: '🏢',
+      content: () => `
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">📊 Meridiano99 Resumen</div>
+            <div class="stat-value">Activo</div>
+            <span class="badge badge-blue">50% dedicación</span>
+            <div class="stat-desc"><strong>Principal ingreso</strong><br>Zoom semanal con socios</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">🏛️</div>
+              <div>
+                <div class="card-title">SMMP — Medios Públicos</div>
+                <div class="card-subtitle">Sistema Mexiquense de Medios Públicos</div>
+              </div>
+            </div>
+            <span class="badge badge-blue">Activo</span>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 12px;">
+              <strong>Contacto:</strong> Director General<br>
+              <strong>Último entregable:</strong><br>
+              Tarjetas de apoyo (04.07.2026)<br>
+              <strong>Proyecto:</strong> Estrategia de comunicación con dependencias estatales
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">⚡</div>
+              <div>
+                <div class="card-title">PEMEX — Energía</div>
+                <div class="card-subtitle">Petróleos Mexicanos</div>
+              </div>
+            </div>
+            <span class="badge badge-blue">Activo</span>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 12px;">
+              <strong>Contacto:</strong> Equipo Estratégico<br>
+              <strong>Último entregable:</strong><br>
+              Propuesta de Rebranding (04.07.2026)<br>
+              <strong>Proyecto:</strong> Crisis reputacional + transformación narrativa
+            </p>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--surface); border: 2px solid var(--border);">
+          <div class="card-header">
+            <div class="card-icon">📋</div>
+            <div>
+              <div class="card-title">Gestión de Proyectos</div>
+              <div class="card-subtitle">Estructura y ubicación de archivos</div>
+            </div>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted);">
+            <strong>Estructura:</strong><br>
+            • <code>MERIDIANO99/SMMP/</code> - Tarjetas, propuestas, documentos<br>
+            • <code>MERIDIANO99/PEMEX/</code> - Análisis, propuestas, estrategia<br>
+            • Cada proyecto: <code>entregables/</code>, <code>documentos/</code>, <code>LOG_ACTIVIDADES.md</code><br>
+            <strong>Equipo:</strong> Marvin (Investigador), Lucy (Brand & Copy)
+          </p>
+        </div>
+      `
+    },
+
+    reflexiones: {
+      label: 'Reflexiones & Insights',
+      desc: 'Pensamientos, frases, reflexiones personales y estratégicas',
+      icon: '💭',
+      content: () => `
+        <div class="section-empty">
+          <div class="section-icon">💭</div>
+          <div class="section-title">Reflexiones & Insights</div>
+          <div class="section-desc">Colección de pensamientos personales, frases inspiradoras, insights sobre IA y comunicación. Estructura: <code>REFLEXIONES/reflexiones.md</code>, <code>insights.md</code>, <code>citas.md</code>, <code>filosofia.md</code></div>
+        </div>
+      `
+    },
+
+    aprendizaje: {
+      label: 'Aprendizaje & Archivo',
+      desc: 'Cursos, papers, libros, referencias, base de datos',
+      icon: '🧠',
+      content: () => `
+        <div class="section-empty">
+          <div class="section-icon">🧠</div>
+          <div class="section-title">Aprendizaje & Archivo</div>
+          <div class="section-desc">Knowledge management: Skool, NotebookLM, papers, libros. Referencias: SOPs, templates. Estructura: <code>APRENDIZAJE/aprendizaje/</code>, <code>referencias/</code>, <code>archives/</code></div>
+        </div>
+      `
+    },
+
+    calendario: {
+      label: 'Calendario',
+      desc: 'Tareas, hitos, deadlines críticos',
+      icon: '📅',
+      content: () => `
+        <div class="section-empty">
+          <div class="section-icon">📅</div>
+          <div class="section-title">Calendario Ejecutivo</div>
+          <div class="section-desc">Timeline de hitos críticos Q2 2026, tareas con fechas, deadlines. Estructura: <code>CALENDARIO/calendario.md</code>, <code>tareas.md</code>, <code>hitos/</code></div>
+        </div>
+      `
+    },
+
+    reuniones: {
+      label: 'Reuniones',
+      desc: 'Minutas, llamadas, videollamadas, Zooms',
+      icon: '🎙️',
+      content: () => `
+        <div class="section-empty">
+          <div class="section-icon">🎙️</div>
+          <div class="section-title">Reuniones</div>
+          <div class="section-desc">Registro de reuniones, minutas, resúmenes de llamadas, Zooms. Estructura: <code>REUNIONES/minutas/</code>, <code>llamadas/</code>, <code>zooms/</code>, <code>cadencia.md</code></div>
+        </div>
+      `
+    },
+
+    equipo: {
+      label: 'Equipo de Trabajo',
+      desc: 'Organigrama jerárquico corporativo',
+      icon: '👥',
+      content: () => `
+        <div class="org-structure">
+          <!-- NIVEL 0: CEO + COACHES DIRECTOS -->
+          <div class="org-row row-0">
+            <div class="org-box ceo-box">
+              <div class="box-title">RAÚL HERMOSILLO</div>
+              <div class="box-role">CEO / Propietario</div>
+            </div>
+            <div style="display: flex; gap: 12px; margin-left: 30px;">
+              <div class="team-member" style="background: linear-gradient(135deg, #ec4899, #f97316); border: none;">
+                <div class="member-name" style="color: white;">💪 Coach Fitness</div>
+                <div class="member-role" style="color: rgba(255,255,255,0.8);">por definir</div>
+              </div>
+              <div class="team-member" style="background: linear-gradient(135deg, #06b6d4, #10b981); border: none;">
+                <div class="member-name" style="color: white;">🥗 Coach Nutrición</div>
+                <div class="member-role" style="color: rgba(255,255,255,0.8);">por definir</div>
+              </div>
+              <div class="team-member" style="background: linear-gradient(135deg, #8b5cf6, #6366f1); border: none;">
+                <div class="member-name" style="color: white;">🧠 Coach Personal</div>
+                <div class="member-role" style="color: rgba(255,255,255,0.8);">por definir</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="org-line-v"></div>
+
+          <!-- NIVEL 1: DG KLEBHER + HAL -->
+          <div class="org-row row-1">
+            <div class="org-box coo-box">
+              <div class="box-avatar">K</div>
+              <div class="box-title">KLEBHER</div>
+              <div class="box-role">DG / Orquestador Central</div>
+            </div>
+            <div style="margin-left: 30px;">
+              <div class="org-box dept-box rrhh-box">
+                <div class="box-avatar">👤</div>
+                <div class="box-title">HAL</div>
+                <div class="box-role">RRHH</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="org-line-dist">
+            <div class="line-h"></div>
+            <div class="line-t-junction"></div>
+          </div>
+
+          <!-- NIVEL 2: 4 GERENCIAS AL MISMO NIVEL -->
+          <div class="org-row row-2">
+
+            <!-- GERENCIA FINANZAS -->
+            <div class="org-department">
+              <div class="org-box dept-box" style="border-color: #f59e0b; min-width: 140px;">
+                <div class="box-title" style="color: #f59e0b;">💰 FINANZAS</div>
+                <div class="box-role">por definir</div>
+              </div>
+              <div class="org-line-v short"></div>
+            </div>
+
+            <!-- SAMANTHA: PLANIFICACIÓN ESTRATÉGICA -->
+            <div class="org-department">
+              <div class="org-box dept-box discursa-box">
+                <div class="box-avatar">🎙️</div>
+                <div class="box-title">SAMANTHA</div>
+                <div class="box-role">Planificación</div>
+              </div>
+              <div class="org-line-v"></div>
+              <div class="org-team">
+                <div class="org-line-h-team"></div>
+                <div class="team-flex">
+                  <div class="team-member">
+                    <div class="box-badge">📊</div>
+                    <div class="member-name">Analista Datos</div>
+                    <div class="member-role">por definir</div>
+                  </div>
+                  <div class="team-member">
+                    <div class="box-avatar small">🚀</div>
+                    <div class="member-name">Yarvis</div>
+                    <div class="member-role">Soporte Técnico</div>
+                  </div>
+                  <div class="team-member">
+                    <div class="box-avatar small">🤖</div>
+                    <div class="member-name">Wall-E</div>
+                    <div class="member-role">Bases Datos</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GERENCIA PROYECTOS -->
+            <div class="org-department">
+              <div class="org-box dept-box meridiano-box">
+                <div class="box-title">📊 PROYECTOS</div>
+                <div class="box-role">por definir</div>
+              </div>
+              <div class="org-line-v"></div>
+              <div class="org-team">
+                <div class="org-line-h-team"></div>
+                <div class="team-flex" style="flex-direction: column; gap: 15px;">
+
+                  <!-- Meridiano99 con sub-clientes -->
+                  <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                    <div class="team-member" style="min-width: 120px;">
+                      <div class="box-badge">🏢</div>
+                      <div class="member-name">Meridiano99</div>
+                      <div class="member-role">Proyecto</div>
+                    </div>
+                    <div style="width: 2px; height: 10px; background: var(--border);"></div>
+                    <div class="team-flex" style="gap: 8px;">
+                      <div class="team-member" style="min-width: 90px; background: rgba(59, 130, 246, 0.1);">
+                        <div class="member-name">SMMP</div>
+                        <div class="member-role">Cliente</div>
+                      </div>
+                      <div class="team-member" style="min-width: 90px; background: rgba(59, 130, 246, 0.1);">
+                        <div class="member-name">PEMEX</div>
+                        <div class="member-role">Cliente</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Discursa con Voz Aumentada -->
+                  <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                    <div class="team-member" style="min-width: 120px;">
+                      <div class="box-badge">🚀</div>
+                      <div class="member-name">Discursa</div>
+                      <div class="member-role">Proyecto</div>
+                    </div>
+                    <div style="width: 2px; height: 10px; background: var(--border);"></div>
+                    <div class="team-member" style="min-width: 100px; background: rgba(16, 185, 129, 0.1);">
+                      <div class="box-badge">📖</div>
+                      <div class="member-name">Voz Aumentada</div>
+                      <div class="member-role">Sub-proyecto</div>
+                    </div>
+                  </div>
+
+                  <!-- Investigación y Desarrollo -->
+                  <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                    <div class="team-member" style="min-width: 120px;">
+                      <div class="box-badge">🔬</div>
+                      <div class="member-name">I+D</div>
+                      <div class="member-role">Función</div>
+                    </div>
+                    <div style="width: 2px; height: 10px; background: var(--border);"></div>
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                      <div class="team-member" style="min-width: 100px; background: rgba(34, 197, 94, 0.1);">
+                        <div class="box-avatar small">📚</div>
+                        <div class="member-name">Asimov</div>
+                        <div class="member-role">Gerente</div>
+                      </div>
+                      <div style="width: 2px; height: 8px; background: var(--border);"></div>
+                      <div class="team-member" style="min-width: 100px; background: rgba(34, 197, 94, 0.1);">
+                        <div class="box-avatar small">🤖</div>
+                        <div class="member-name">Marvin</div>
+                        <div class="member-role">Investigador</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Auditoría -->
+                  <div class="team-member" style="min-width: 120px;">
+                    <div class="box-badge">⚖️</div>
+                    <div class="member-name">Auditoría</div>
+                    <div class="member-role">Función</div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- GERENCIA OPERATIVA -->
+            <div class="org-department">
+              <div class="org-box dept-box" style="border-color: #ec4899;">
+                <div class="box-title" style="color: #ec4899;">⚙️ OPERATIVA</div>
+                <div class="box-role">por definir</div>
+              </div>
+              <div class="org-line-v"></div>
+              <div class="org-team">
+                <div class="org-line-h-team"></div>
+                <div class="team-flex">
+                  <div class="team-member">
+                    <div class="box-avatar small">🌐</div>
+                    <div class="member-name">Eva</div>
+                    <div class="member-role">Diseño</div>
+                  </div>
+                  <div class="team-member">
+                    <div class="box-avatar small">🎬</div>
+                    <div class="member-name">Spielberg</div>
+                    <div class="member-role">Contenido</div>
+                  </div>
+                  <div class="team-member">
+                    <div class="box-avatar small">🎨</div>
+                    <div class="member-name">Jobs</div>
+                    <div class="member-role">Presentaciones</div>
+                  </div>
+                  <div class="team-member">
+                    <div class="box-avatar small">✨</div>
+                    <div class="member-name">Lucy</div>
+                    <div class="member-role">Marketing</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      `
+    }
   };
 
-  const HIDDEN_COLS = ['id', 'contacto_id', 'proyecto_id'];
+  let currentView = 'dashboard';
 
-  const STATUS_COLORS = {
-    activo: 'badge-green', completado: 'badge-purple',
-    pausado: 'badge-yellow', archivado: 'badge-gray',
-    en_proceso: 'badge-yellow', pendiente: 'badge-gray',
-  };
+  function renderView(viewName) {
+    const view = VIEWS[viewName];
+    if (!view) return;
 
-  async function loadDB() {
-    const SQL = await initSqlJs({
-      locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/${f}`
-    });
-
-    try {
-      const res = await fetch('base_de_datos.db');
-      const buf = await res.arrayBuffer();
-      db = new SQL.Database(new Uint8Array(buf));
-      document.getElementById('db-status').textContent = 'Base de datos activa';
-      loadStats();
-      renderTable(currentTable);
-    } catch (e) {
-      document.getElementById('db-status').textContent = 'Error al cargar BD';
-      document.getElementById('content').innerHTML =
-        `<div class="empty"><div class="big-icon">⚠️</div><h3>No se pudo cargar la base de datos</h3><p>Asegúrate de abrir esta página desde un servidor local.</p></div>`;
-    }
+    document.getElementById('view-title').textContent = view.label;
+    document.getElementById('view-desc').textContent = view.desc;
+    document.getElementById('content').innerHTML = view.content();
+    currentView = viewName;
   }
 
-  function query(sql) {
-    if (!db) return [];
-    try {
-      const res = db.exec(sql);
-      if (!res.length) return [];
-      return res[0].values.map(row => {
-        const obj = {};
-        res[0].columns.forEach((c, i) => obj[c] = row[i]);
-        return obj;
-      });
-    } catch { return []; }
-  }
-
-  function count(table) {
-    const r = db.exec(`SELECT COUNT(*) FROM ${table}`);
-    return r.length ? r[0].values[0][0] : 0;
-  }
-
-  function loadStats() {
-    const tables = ['conocimiento_base','reuniones','contactos','proyectos','archivos'];
-    const labels = ['conocimientos','reuniones','contactos','proyectos','archivos'];
-    const html = tables.map((t,i) =>
-      `<div class="stat"><strong>${count(t)}</strong> ${labels[i]}</div>`
-    ).join('');
-    document.getElementById('stats').innerHTML = html;
-  }
-
-  function renderTable(table) {
-    const info = LABELS[table];
-    document.getElementById('section-title').textContent = info.label;
-    document.getElementById('section-desc').textContent = info.desc;
-
-    const rows = query(`SELECT * FROM ${table} ORDER BY rowid DESC`);
-    const content = document.getElementById('content');
-
-    if (!rows.length) {
-      content.innerHTML = `
-        <div class="empty">
-          <div class="big-icon">${info.icon}</div>
-          <h3>Sin registros aún</h3>
-          <p>Los datos aparecerán aquí cuando el equipo comience a registrar información.</p>
-        </div>`;
-      return;
-    }
-
-    const cols = Object.keys(rows[0]).filter(c => !HIDDEN_COLS.includes(c));
-
-    const thead = cols.map(c =>
-      `<th>${c.replace(/_/g,' ').replace(/\b\w/g, l => l.toUpperCase())}</th>`
-    ).join('');
-
-    const tbody = rows.map(row => {
-      const cells = cols.map(c => {
-        let val = row[c] ?? '—';
-        const key = String(val).toLowerCase().replace(/ /g, '_');
-        if (c === 'estado' && STATUS_COLORS[key]) {
-          return `<td><span class="badge ${STATUS_COLORS[key]}">${val}</span></td>`;
-        }
-        return `<td title="${val}">${val}</td>`;
-      }).join('');
-      return `<tr>${cells}</tr>`;
-    }).join('');
-
-    content.innerHTML = `
-      <div class="table-wrap">
-        <table>
-          <thead><tr>${thead}</tr></thead>
-          <tbody>${tbody}</tbody>
-        </table>
-      </div>`;
-  }
-
-  // Navigation
+  // Navigation setup
   document.querySelectorAll('nav button').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      currentTable = btn.dataset.table;
-      if (db) renderTable(currentTable);
+      renderView(btn.dataset.view);
+      document.getElementById('content').scrollTop = 0;
     });
   });
 
-  loadDB();
+  // Initial render
+  renderView('dashboard');
 </script>
 </body>
 </html>
